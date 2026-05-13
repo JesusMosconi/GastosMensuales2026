@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="GastosMensuales2026.BD/GastosMensuales2026.BD.csproj" />
+  <Project Path="GastosMensuales2026.Repositorio/GastosMensuales2026.Repositorio.csproj" />
+  <Project Path="GastosMensuales2026.Server/GastosMensuales2026.Server.Client/GastosMensuales2026.Server.Client.csproj" />
+  <Project Path="GastosMensuales2026.Server/GastosMensuales2026.Server/GastosMensuales2026.Server.csproj" />
+  <Project Path="GastosMensuales2026.Servicios/GastosMensuales2026.Servicios.csproj" />
+  <Project Path="GastosMensuales2026.Shared/GastosMensuales2026.Shared.csproj" />
+</Solution>

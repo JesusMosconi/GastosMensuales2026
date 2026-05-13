@@ -1,0 +1,63 @@
+﻿@page "/gastoDiario/nuevo"
+@using GastosMensuales2026.Servicios.ServiciosHttp
+@using GastosMensuales2026.Shared.DTO
+@inject IHttpServicio http
+@inject NavigationManager navHttp
+@rendermode InteractiveAuto
+
+<h3>Ingresar nuevo Gasto Diario</h3>
+<EditForm Model="gastoDiario" OnValidSubmit="Grabar">
+    <DataAnnotationsValidator />
+
+    <div class="form-group">
+        <label>Detalle</label>
+        <div>
+            <InputText class="form-control" @bind-Value="gastoDiario.Detalle" />
+            <ValidationMessage For="@(() => gastoDiario.Detalle)" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Categoria</label>
+        <div>
+            <InputText class="form-control" @bind-Value="gastoDiario.Categoria" />
+            <ValidationMessage For="@(() => gastoDiario.Categoria)" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label>Monto</label>
+        <div>
+            <InputNumber class="form-control" @bind-Value="gastoDiario.Monto" />
+            <ValidationMessage For="@(() => gastoDiario.Monto)" />
+        </div>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Grabar</button>
+    <button class="btn btn-danger" @onclick="Cancelar">Cancelar</button>
+</EditForm>
+@code {
+    private GastoDiarioDTO gastoDiario = new GastoDiarioDTO
+    {
+        Detalle = string.Empty,
+        Categoria = string.Empty,
+        Monto = 0
+    };
+    string Mensaje = "";
+
+    private async Task Grabar()
+    {
+        var resp = await http.PostAsync<GastoDiarioDTO, GastoDiarioDTO>("api/gastoDiario", gastoDiario);
+        if (!resp.Error)
+        {
+            navHttp.NavigateTo("/gastoDiario");
+        }
+        else
+        {
+            Mensaje = resp.ObtenerError();
+        }
+    }
+
+    private void Cancelar()
+    {
+        navHttp.NavigateTo("/gastoDiario");
+    }
+}

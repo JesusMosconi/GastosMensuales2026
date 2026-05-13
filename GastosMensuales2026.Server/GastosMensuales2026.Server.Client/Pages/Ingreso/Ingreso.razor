@@ -1,0 +1,85 @@
+﻿@page "/ingreso"
+@using GastosMensuales2026.Servicios.ServiciosHttp
+@using GastosMensuales2026.Shared.DTO
+@inject IHttpServicio http
+@rendermode InteractiveAuto
+<div class="container mt-4">
+    <h2 class="mb-4">Mis Ingresos</h2>
+
+    @if (ingresos == null)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="mt-3">Cargando ingresos...</p>
+        </div>
+    }
+    else if (ingresos.Count == 0)
+    {
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle"></i> No hay ingresos registrados todavía.
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var ingreso in ingresos)
+            {
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h6 class="text-muted mb-1">Sueldo</h6>
+                                    <h4 class="text-primary mb-0">$ @ingreso.Sueldo.ToString("N2")</h4>
+                                </div>
+                                <span class="badge bg-success">Ingreso</span>
+                            </div>
+
+                            @if (ingreso.Sobrante > 0)
+                            {
+                                <hr>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Sobrante mes anterior:</span>
+                                    <strong class="text-success">$ @ingreso.Sobrante.ToString("N2")</strong>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Mensaje))
+    {
+        <div class="alert alert-danger mt-3" role="alert">
+            @Mensaje
+        </div>
+    }
+</div>
+
+@code {
+    List<IngresoListaDTO>? ingresos;
+    string Mensaje = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        await LeerIngresos();
+    }
+
+    public async Task LeerIngresos()
+    {
+        var resp = await http.GetAsync<List<IngresoListaDTO>>("api/ingreso");
+        if (!resp.Error)
+        {
+            ingresos = resp.Respuesta;
+        }
+        else
+        {
+            Mensaje = resp.ObtenerError();
+        }
+    }
+}
