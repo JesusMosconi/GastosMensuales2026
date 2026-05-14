@@ -19,6 +19,5 @@ namespace GastosMensuales2026.Shared.DTO
         [Required(ErrorMessage = ("No ingreso ningun valor"))]
         [Column(TypeName = "decimal(10, 2)")]
         public required decimal Total { get; set; } = 0;
-        public required int UsuarioId { get; set; }
     }
 }

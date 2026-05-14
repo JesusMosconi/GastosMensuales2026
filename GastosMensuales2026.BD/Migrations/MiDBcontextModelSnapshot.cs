@@ -111,12 +111,7 @@ namespace GastosMensuales2026.BD.Migrations
                     b.Property<decimal>("Monto")
                         .HasColumnType("decimal(10, 2)");
 
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("UsuarioId");
 
                     b.ToTable("GastosDiarios");
                 });
@@ -143,12 +138,7 @@ namespace GastosMensuales2026.BD.Migrations
                     b.Property<bool>("Pagado")
                         .HasColumnType("bit");
 
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("UsuarioId");
 
                     b.ToTable("GastosFijos");
                 });
@@ -170,40 +160,9 @@ namespace GastosMensuales2026.BD.Migrations
                     b.Property<decimal>("Total")
                         .HasColumnType("decimal(10, 2)");
 
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Ingresos");
-                });
-
-            modelBuilder.Entity("GastosMensuales2026.BD.Datos.Entity.Usuario", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Apellido")
-                        .IsRequired()
-                        .HasMaxLength(45)
-                        .HasColumnType("nvarchar(45)");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(45)
-                        .HasColumnType("nvarchar(45)");
-
-                    b.Property<decimal>("Saldo")
-                        .HasColumnType("decimal(10, 2)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Usuarios");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -358,39 +317,6 @@ namespace GastosMensuales2026.BD.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
-                });
-
-            modelBuilder.Entity("GastosMensuales2026.BD.Datos.Entity.GastoDiario", b =>
-                {
-                    b.HasOne("GastosMensuales2026.BD.Datos.Entity.Usuario", "Usuario")
-                        .WithMany()
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Usuario");
-                });
-
-            modelBuilder.Entity("GastosMensuales2026.BD.Datos.Entity.GastoFijo", b =>
-                {
-                    b.HasOne("GastosMensuales2026.BD.Datos.Entity.Usuario", "Usuario")
-                        .WithMany()
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Usuario");
-                });
-
-            modelBuilder.Entity("GastosMensuales2026.BD.Datos.Entity.Ingreso", b =>
-                {
-                    b.HasOne("GastosMensuales2026.BD.Datos.Entity.Usuario", "Usuario")
-                        .WithMany()
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

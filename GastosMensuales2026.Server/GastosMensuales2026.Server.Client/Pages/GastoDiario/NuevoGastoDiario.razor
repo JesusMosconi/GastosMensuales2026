@@ -1,12 +1,14 @@
 ﻿@page "/gastoDiario/nuevo"
 @using GastosMensuales2026.Servicios.ServiciosHttp
 @using GastosMensuales2026.Shared.DTO
+@using Microsoft.AspNetCore.Authorization
 @inject IHttpServicio http
 @inject NavigationManager navHttp
 @rendermode InteractiveAuto
+@attribute [Authorize]
 
 <h3>Ingresar nuevo Gasto Diario</h3>
-<EditForm Model="gastoDiario" OnValidSubmit="Grabar">
+<EditForm Model="gastoDiario" OnValidSubmit="Grabar" FormName="NuevoGastoDiario">
     <DataAnnotationsValidator />
 
     <div class="form-group">
@@ -45,7 +47,7 @@
 
     private async Task Grabar()
     {
-        var resp = await http.PostAsync<GastoDiarioDTO, GastoDiarioDTO>("api/gastoDiario", gastoDiario);
+        var resp = await http.Post<GastoDiarioDTO, GastoDiarioDTO>("api/gastoDiario", gastoDiario);
         if (!resp.Error)
         {
             navHttp.NavigateTo("/gastoDiario");

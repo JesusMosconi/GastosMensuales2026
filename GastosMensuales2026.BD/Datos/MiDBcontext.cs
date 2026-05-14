@@ -12,7 +12,6 @@ namespace GastosMensuales2026.BD.Datos
     public class MiDBcontext : IdentityDbContext<ApplicationUser>
     {
 
-        public DbSet<Usuario> Usuarios { get; set;}
         public DbSet <Ingreso> Ingresos { get; set; }
         public DbSet<GastoFijo> GastosFijos { get; set; }
         public DbSet<GastoDiario> GastosDiarios { get; set; }

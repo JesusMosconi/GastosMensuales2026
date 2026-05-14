@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 
-builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("http://localhost:7078") });
+builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri("https://localhost:7078/") });
 builder.Services.AddScoped<IHttpServicio, HttpServicio>();
 
 
@@ -55,9 +55,7 @@ builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSe
 
 builder.Services.AddScoped<IRepositorio<GastoDiario>, Repositorio<GastoDiario>>();
 builder.Services.AddScoped<IRepositorio<GastoFijo>, Repositorio<GastoFijo>>();
-builder.Services.AddScoped<IRepositorio<Usuario>, Repositorio<Usuario>>();
 builder.Services.AddScoped<IRepositorio<Ingreso>, Repositorio<Ingreso>>();
-builder.Services.AddScoped<ISaldoService, SaldoService>();
 
 var app = builder.Build();
 
@@ -78,6 +76,9 @@ app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages:
 app.UseHttpsRedirection();
 
 app.UseAntiforgery();
+
+app.MapControllers().DisableAntiforgery();
+
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()

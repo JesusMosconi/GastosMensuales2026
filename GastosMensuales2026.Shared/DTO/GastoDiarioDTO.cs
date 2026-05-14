@@ -10,7 +10,6 @@ namespace GastosMensuales2026.Shared.DTO
 {
     public class GastoDiarioDTO
     {
-        public int UsuarioId { get; set; }
         public DateTime Fecha { get; set; } = DateTime.Now;
 
         [Required(ErrorMessage = "Debe aclarar el detalle")]

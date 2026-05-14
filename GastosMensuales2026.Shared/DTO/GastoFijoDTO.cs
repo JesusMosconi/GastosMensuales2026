@@ -10,7 +10,6 @@ namespace GastosMensuales2026.Shared.DTO
 {
     public class GastoFijoDTO
     {
-        public int UsuarioId { get; set; }
 
         [Required(ErrorMessage = "Tiene que ingresar el Detalle del gasto")]
         [MaxLength(100)]

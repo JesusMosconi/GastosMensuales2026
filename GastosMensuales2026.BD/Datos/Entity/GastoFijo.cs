@@ -11,8 +11,6 @@ namespace GastosMensuales2026.BD.Datos.Entity
     public class GastoFijo : EntityBase
     {
 
-        public int UsuarioId { get; set; }
-        public Usuario? Usuario { get; set; }
   
 
         [Required(ErrorMessage ="Tiene que ingresar el Detalle del gasto")]

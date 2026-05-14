@@ -13,12 +13,10 @@ namespace GastosMensuales2026.Server.Controllers
     public class GastoDiarioController : ControllerBase
     {
         private readonly IRepositorio<GastoDiario> repositorio;
-        private readonly ISaldoService saldoService;
 
-        public GastoDiarioController(IRepositorio<GastoDiario> repositorio, ISaldoService saldoService)
+        public GastoDiarioController(IRepositorio<GastoDiario> repositorio)
         {
             this.repositorio = repositorio;
-            this.saldoService = saldoService;
         }
 
         [HttpGet]
@@ -68,7 +66,6 @@ namespace GastosMensuales2026.Server.Controllers
             {
                 GastoDiario gastoDiario = new GastoDiario
                 {
-                    UsuarioId = 1,
                     Fecha = DTO.Fecha,
                     Detalle = DTO.Detalle,
                     Categoria = DTO.Categoria,
@@ -76,8 +73,6 @@ namespace GastosMensuales2026.Server.Controllers
                 };
                 var id = await repositorio.Insert(gastoDiario);
 
-                // Actualizar saldo del usuario después de insertar gasto diario
-                await saldoService.ActualizarSaldoUsuario(gastoDiario.UsuarioId);
 
                 return Ok(gastoDiario.Id);
             }
@@ -98,8 +93,6 @@ namespace GastosMensuales2026.Server.Controllers
                     return NotFound($"No se encontró el registro con id {id}");
                 }
 
-                // Actualizar saldo del usuario después de modificar gasto diario
-                await saldoService.ActualizarSaldoUsuario(DTO.UsuarioId);
 
                 return Ok("El registro se actualizó correctamente");
             }
@@ -121,16 +114,12 @@ namespace GastosMensuales2026.Server.Controllers
                     return NotFound($"No se encontró el registro con id {id}");
                 }
 
-                var usuarioId = gasto.UsuarioId;
                 var resultado = await repositorio.Delete(id);
 
                 if (!resultado)
                 {
                     return NotFound($"No se pudo eliminar el registro con id {id}");
                 }
-
-                // Actualizar saldo del usuario después de eliminar gasto diario
-                await saldoService.ActualizarSaldoUsuario(usuarioId);
 
                 return Ok("El registro se eliminó correctamente");
             }

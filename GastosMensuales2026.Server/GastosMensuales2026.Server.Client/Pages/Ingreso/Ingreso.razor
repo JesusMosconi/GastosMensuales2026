@@ -72,7 +72,7 @@
 
     public async Task LeerIngresos()
     {
-        var resp = await http.GetAsync<List<IngresoListaDTO>>("api/ingreso");
+        var resp = await http.Get<List<IngresoListaDTO>>("api/ingreso");
         if (!resp.Error)
         {
             ingresos = resp.Respuesta;

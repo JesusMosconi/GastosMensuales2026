@@ -13,12 +13,10 @@ namespace GastosMensuales2026.Server.Controllers
     public class GastoFijoController : ControllerBase
     {
         private readonly IRepositorio<GastoFijo> repositorio;
-        private readonly ISaldoService saldoService;
 
-        public GastoFijoController(IRepositorio<GastoFijo> repositorio, ISaldoService saldoService)
+        public GastoFijoController(IRepositorio<GastoFijo> repositorio)
         {
             this.repositorio = repositorio;
-            this.saldoService = saldoService;
         }
 
         [HttpGet]
@@ -69,7 +67,6 @@ namespace GastosMensuales2026.Server.Controllers
             {
                 var entidad = new GastoFijo
                 {
-                    UsuarioId = DTO.UsuarioId,
                     Detalle = DTO.detalle,
                     Monto = DTO.monto,
                     Pagado = DTO.pagado,
@@ -77,11 +74,7 @@ namespace GastosMensuales2026.Server.Controllers
                 };
                 var id = await repositorio.Insert(entidad);
 
-                // Actualizar saldo solo si el gasto está marcado como pagado
-                if (entidad.Pagado)
-                {
-                    await saldoService.ActualizarSaldoUsuario(entidad.UsuarioId);
-                }
+
 
                 return Ok(entidad.Id);
             }
@@ -112,12 +105,6 @@ namespace GastosMensuales2026.Server.Controllers
                     return NotFound("No se pudo actualizar el registro");
                 }
 
-                // Actualizar saldo si cambió el estado de pagado o si ya estaba pagado y se modificó el monto
-                if (estabaImpago && ahoraPagado || gastoAnterior.Pagado)
-                {
-                    await saldoService.ActualizarSaldoUsuario(DTO.UsuarioId);
-                }
-
                 return Ok("El registro se actualizó correctamente");
             }
             catch (Exception e)
@@ -138,7 +125,6 @@ namespace GastosMensuales2026.Server.Controllers
                     return NotFound($"No se encontró el registro con id {id}");
                 }
 
-                var usuarioId = gasto.UsuarioId;
                 bool estabaPagado = gasto.Pagado;
 
                 var resultado = await repositorio.Delete(id);
@@ -147,11 +133,6 @@ namespace GastosMensuales2026.Server.Controllers
                     return NotFound($"No se pudo eliminar el registro con id {id}");
                 }
 
-                // Actualizar saldo solo si el gasto eliminado estaba pagado
-                if (estabaPagado)
-                {
-                    await saldoService.ActualizarSaldoUsuario(usuarioId);
-                }
 
                 return Ok("El registro se eliminó correctamente");
             }

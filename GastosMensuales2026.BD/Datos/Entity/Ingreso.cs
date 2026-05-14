@@ -11,9 +11,6 @@ namespace GastosMensuales2026.BD.Datos.Entity
     public class Ingreso : EntityBase
     {
 
-        public int UsuarioId { get; set; }
-        public Usuario? Usuario { get; set; }
-
 
 
         [Column(TypeName = "decimal(10, 2)")]

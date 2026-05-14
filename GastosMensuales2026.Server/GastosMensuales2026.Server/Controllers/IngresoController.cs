@@ -13,12 +13,10 @@ namespace GastosMensuales2026.Server.Controllers
     public class IngresoController : ControllerBase
     {
         private readonly IRepositorio<Ingreso> repositorio;
-        private readonly ISaldoService saldoService;
 
-        public IngresoController(IRepositorio<Ingreso> repositorio, ISaldoService saldoService)
+        public IngresoController(IRepositorio<Ingreso> repositorio)
         {
             this.repositorio = repositorio;
-            this.saldoService = saldoService;
         }
 
         [HttpPost]
@@ -30,13 +28,10 @@ namespace GastosMensuales2026.Server.Controllers
                 {
                     Sueldo = DTO.Sueldo,
                     Sobrante = DTO.Sobrante,
-                    Total = DTO.Sueldo + DTO.Sobrante,
-                    UsuarioId = DTO.UsuarioId
+                    Total = DTO.Sueldo + DTO.Sobrante
                 };
                 var id = await repositorio.Insert(entidad);
 
-                // Actualizar saldo del usuario después de insertar ingreso
-                await saldoService.ActualizarSaldoUsuario(entidad.UsuarioId);
 
                 return Ok(entidad.Id);
             }
@@ -98,16 +93,12 @@ namespace GastosMensuales2026.Server.Controllers
                     return NotFound($"No se encontró el registro con id {id}");
                 }
 
-                var usuarioId = ingreso.UsuarioId;
                 var resultado = await repositorio.Delete(id);
 
                 if (!resultado)
                 {
                     return NotFound($"No se pudo eliminar el registro con id {id}");
                 }
-
-                // Actualizar saldo del usuario después de eliminar ingreso
-                await saldoService.ActualizarSaldoUsuario(usuarioId);
 
                 return Ok("El registro se eliminó correctamente");
             }
@@ -128,8 +119,6 @@ namespace GastosMensuales2026.Server.Controllers
                     return NotFound($"No se encontró el registro con id {id}");
                 }
 
-                // Actualizar saldo del usuario después de modificar ingreso
-                await saldoService.ActualizarSaldoUsuario(DTO.UsuarioId);
 
                 return Ok("El registro se actualizó correctamente");
             }

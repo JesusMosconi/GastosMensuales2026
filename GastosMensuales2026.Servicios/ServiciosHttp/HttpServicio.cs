@@ -15,7 +15,7 @@ namespace GastosMensuales2026.Servicios.ServiciosHttp
         {
             this.http = http;
         }
-        public async Task<HttpRespuesta<T>> GetAsync<T>(string url)
+        public async Task<HttpRespuesta<T>> Get<T>(string url)
         {
             var httpResponse = await http.GetAsync(url);
             if (httpResponse.IsSuccessStatusCode)
@@ -29,7 +29,7 @@ namespace GastosMensuales2026.Servicios.ServiciosHttp
             }
 
         }
-        public async Task<HttpRespuesta<TResp>> PostAsync<T, TResp>(string url, T enviar)
+        public async Task<HttpRespuesta<TResp>> Post<T, TResp>(string url, T enviar)
         {
             var enviarJson = JsonSerializer.Serialize(enviar);
             var enviarContent = new StringContent(enviarJson, Encoding.UTF8, "application/json");

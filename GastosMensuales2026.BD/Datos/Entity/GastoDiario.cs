@@ -10,9 +10,6 @@ namespace GastosMensuales2026.BD.Datos.Entity
 {
     public class GastoDiario : EntityBase
     {
-
-        public int UsuarioId { get; set; }
-        public Usuario? Usuario { get; set; }
        
 
         public DateTime Fecha { get; set; }

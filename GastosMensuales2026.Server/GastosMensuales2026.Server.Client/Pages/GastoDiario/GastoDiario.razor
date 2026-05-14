@@ -3,13 +3,21 @@
 @using GastosMensuales2026.Shared.DTO
 @inject IHttpServicio http
 @rendermode InteractiveAuto
+
+
 <div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Gastos Diarios</h2>
-        <a class="btn btn-primary" href="/gastoDiario/nuevo">
-            <i class="bi bi-plus-circle"></i> Nuevo Gasto
-        </a>
-    </div>
+    <AuthorizeView>
+        <Authorized>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Gastos Diarios</h2>
+                <a class="btn btn-primary" href="/gastoDiario/nuevo">
+                    <i class="bi bi-plus-circle"></i> Nuevo Gasto
+                </a>
+            </div>
+        </Authorized>
+    </AuthorizeView>
+
+
 
     @if (gastosDiarios == null)
     {
@@ -78,7 +86,7 @@
 
     protected async Task LeerGastosDiarios()
     {
-        var resp = await http.GetAsync<List<GastoDiarioListaDTO>>("api/gastoDiario");
+        var resp = await http.Get<List<GastoDiarioListaDTO>>("api/gastoDiario");
         if (!resp.Error)
         {
             gastosDiarios = resp.Respuesta;
