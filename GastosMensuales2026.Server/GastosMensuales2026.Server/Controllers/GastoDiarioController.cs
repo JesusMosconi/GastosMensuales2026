@@ -5,6 +5,8 @@ using GastosMensuales2026.BD.Datos.Entity;
 using GastosMensuales2026.Repositorio;
 using Microsoft.AspNetCore.Http.HttpResults;
 using GastosMensuales2026.Shared.DTO;
+using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.AspNetCore.Authorization;
 
 namespace GastosMensuales2026.Server.Controllers
 {
@@ -13,13 +15,19 @@ namespace GastosMensuales2026.Server.Controllers
     public class GastoDiarioController : ControllerBase
     {
         private readonly IRepositorio<GastoDiario> repositorio;
+        private readonly IOutputCacheStore outputCacheStore;
 
-        public GastoDiarioController(IRepositorio<GastoDiario> repositorio)
+        private const string CacheKey = "GastoDiarioCache";
+
+        public GastoDiarioController(IRepositorio<GastoDiario> repositorio, IOutputCacheStore outputCacheStore)
         {
             this.repositorio = repositorio;
+            this.outputCacheStore = outputCacheStore;
         }
 
         [HttpGet]
+        [AllowAnonymous]
+        [OutputCache(Tags = new[] {CacheKey})]
         public async Task<ActionResult<List<GastoDiarioListaDTO>>> GetGastosDiarios()
         {
             var gastoDiario = await repositorio.Select();
@@ -31,6 +39,8 @@ namespace GastosMensuales2026.Server.Controllers
             {
                 return NotFound("No existe este resultado por el momento");
             }
+
+            Response.Headers["Cache-Control"] = "public, max-age=30"; // Cachear la respuesta por 30 segundos
             return Ok(gastoDiario);
         }
 
